@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud Security Toolkit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🔐 Cloud Security Toolkit</h1>
+    <div id="userbar" class="hidden">
+      <span id="whoami"></span>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+  </header>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- AUTH -->
+  <section id="authSection" class="card">
+    <h2>Login / Register</h2>
+    <p class="hint">Quick start: username <b>demo</b> &nbsp;/&nbsp; password <b>Demo@12345</b></p>
+    <input id="username" placeholder="Username" autocomplete="username" />
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" />
+    <div id="pwMeter" class="meter"><div id="pwBar"></div></div>
+    <ul id="pwChecks"></ul>
+    <div class="row">
+      <button id="loginBtn">Login</button>
+      <button id="registerBtn" class="secondary">Register</button>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <main id="appSection" class="hidden">
+    <nav>
+      <button class="tab active" data-tab="encrypt">Encryption</button>
+      <button class="tab" data-tab="scan">Config Scanner</button>
+      <button class="tab" data-tab="firewall">Firewall</button>
+      <button class="tab" data-tab="logs">Audit Logs</button>
+    </nav>
+
+    <section id="tab-encrypt" class="card tabpane">
+      <h2>Encrypt / Decrypt Data (AES via Fernet)</h2>
+      <textarea id="encInput" rows="4" placeholder="Enter text here..."></textarea>
+      <div class="row">
+        <button id="encryptBtn">Encrypt</button>
+        <button id="decryptBtn" class="secondary">Decrypt</button>
+        <button id="copyBtn" class="secondary">Copy Result</button>
+      </div>
+      <pre id="encOutput">Result will appear here...</pre>
+    </section>
+
+    <section id="tab-scan" class="card tabpane hidden">
+      <h2>Cloud Configuration Scanner</h2>
+      <textarea id="scanInput" rows="12" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="scanBtn">Scan Config</button>
+        <button id="sampleBtn" class="secondary">Load Insecure Sample</button>
+        <button id="secureBtn" class="secondary">Load Secure Sample</button>
+      </div>
+      <div id="scanScore"></div>
+      <div id="scanResults"></div>
+    </section>
+
+    <section id="tab-firewall" class="card tabpane hidden">
+      <h2>Firewall Rules (Default: DENY)</h2>
+      <div class="row">
+        <input id="fwPort" type="number" placeholder="Port (e.g. 443)" />
+        <select id="fwProto"><option>TCP</option><option>UDP</option></select>
+        <input id="fwSource" placeholder="Source CIDR (e.g. 10.0.0.0/24)" />
+        <select id="fwAction"><option>ALLOW</option><option>DENY</option></select>
+        <button id="fwAddBtn">Add Rule</button>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Port</th><th>Proto</th><th>Source</th><th>Action</th><th></th></tr></thead>
+        <tbody id="fwTable"></tbody>
+      </table>
+      <h3>Test Traffic</h3>
+      <div class="row">
+        <input id="chkIp" placeholder="Client IP (e.g. 10.0.0.5)" />
+        <input id="chkPort" type="number" placeholder="Port" />
+        <select id="chkProto"><option>TCP</option><option>UDP</option></select>
+        <button id="chkBtn">Check</button>
+      </div>
+      <div id="chkResult"></div>
+    </section>
+
+    <section id="tab-logs" class="card tabpane hidden">
+      <h2>Audit Logs (last 50)</h2>
+      <button id="logsBtn">Refresh Logs</button>
+      <table>
+        <thead><tr><th>Time (UTC)</th><th>User</th><th>Event</th><th>IP</th></tr></thead>
+        <tbody id="logTable"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
